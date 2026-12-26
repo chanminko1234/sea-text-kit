@@ -1,0 +1,102 @@
+{
+  "zawgyiToUnicode": [
+    {
+      "name": "Mingalaba with kinzi",
+      "input": "မဂ\u1064လာပါ",
+      "expected": "မင်္ဂလာပါ"
+    },
+    {
+      "name": "Yangon with Zawgyi asat",
+      "input": "ရန\u1039ကုန\u1039",
+      "expected": "ရန်ကုန်"
+    },
+    {
+      "name": "Good with visual vowel E and asat",
+      "input": "\u1031ကာင\u1039းတယ\u1039",
+      "expected": "ကောင်းတယ်"
+    },
+    {
+      "name": "Myanmar with visual medial ra",
+      "input": "\u103Bမန\u1039မာ",
+      "expected": "မြန်မာ"
+    },
+    {
+      "name": "Speak with visual vowel E + medial ra",
+      "input": "\u1031\u103Bပာ",
+      "expected": "ပြော"
+    },
+    {
+      "name": "University with stacked consonant and inverted u+i",
+      "input": "တက\u1060သု\u102Dလ\u1039",
+      "expected": "တက္ကသိုလ်"
+    },
+    {
+      "name": "Pronoun with medial ya variant and medial wa",
+      "input": "က\u107D\u103Cန\u1039\u1031တာ\u1039",
+      "expected": "ကျွန်တော်"
+    }
+  ],
+  "mixedEncoding": [
+    {
+      "name": "Unicode Yangon followed by Zawgyi Mingalaba",
+      "input": "ရန်ကုန် မဂ\u1064လာပါ",
+      "expected": "ရန်ကုန် မင်္ဂလာပါ",
+      "expectedWarningCode": "MIXED_MYANMAR_ENCODING"
+    },
+    {
+      "name": "Zawgyi Myanmar followed by Unicode greeting",
+      "input": "\u103Bမန\u1039မာ ကောင်းတယ်",
+      "expected": "မြန်မာ ကောင်းတယ်",
+      "expectedWarningCode": "MIXED_MYANMAR_ENCODING"
+    }
+  ],
+  "canonicalReorder": [
+    {
+      "name": "Inverted u + i vowel order",
+      "input": "က\u102F\u102D",
+      "expected": "ကို"
+    },
+    {
+      "name": "Dot below before vowel u",
+      "input": "က\u1037\u102F",
+      "expected": "ကု့"
+    },
+    {
+      "name": "Inverted medial ha + medial wa",
+      "input": "မ\u103E\u103D",
+      "expected": "မွှ"
+    },
+    {
+      "name": "Duplicate combining marks",
+      "input": "က\u102F\u102F\u1037\u1037",
+      "expected": "ကု့"
+    }
+  ],
+  "syllableSegmentation": [
+    {
+      "name": "Kinzi stays attached to base consonant",
+      "input": "မင်္ဂလာပါ",
+      "expected": ["မ", "င်္ဂ", "လာ", "ပါ"]
+    },
+    {
+      "name": "Asat codas stay attached to base syllables",
+      "input": "ရန်ကုန်",
+      "expected": ["ရန်", "ကုန်"]
+    },
+    {
+      "name": "Stacked consonant cluster and asat coda",
+      "input": "တက္ကသိုလ်",
+      "expected": ["တ", "က္က", "သိုလ်"]
+    },
+    {
+      "name": "Multi-syllable phrase with medials and codas",
+      "input": "ကျေးဇူးတင်ပါတယ်",
+      "expected": ["ကျေး", "ဇူး", "တင်", "ပါ", "တယ်"]
+    },
+    {
+      "name": "Kinzi in English loanword transliteration",
+      "input": "အင်္ဂလိပ်",
+      "expected": ["အ", "င်္ဂ", "လိပ်"]
+    }
+  ]
+}

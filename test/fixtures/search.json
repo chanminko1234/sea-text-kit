@@ -1,0 +1,29 @@
+{
+  "parityPairs": [
+    {
+      "name": "Myanmar copy-pasted zero-width chars vs clean Unicode",
+      "a": "\uFEFFရန်\u200Bကုန်\u200C\u00A0၂၀၂၆",
+      "b": "ရန်ကုန် 2026"
+    },
+    {
+      "name": "Myanmar Zawgyi with ZWSP vs Unicode with ASCII digits",
+      "a": "မဂ\u1064\u200Bလာပါ ၂၀၂၆",
+      "b": "မင်္ဂလာပါ 2026"
+    },
+    {
+      "name": "Myanmar inverted vowel order vs canonical order",
+      "a": "က\u102F\u102D\u200Bစား",
+      "b": "ကိုစား"
+    },
+    {
+      "name": "Thai decomposed Sara Am + ZWSP + Thai digits vs clean Thai",
+      "a": "น\u0E4D\u0E49\u0E32\u200Bดื่ม\u00A0๒๕๐\u200Cml",
+      "b": "น้ำดื่ม 250ml"
+    },
+    {
+      "name": "Mixed Thai + English loanword case & whitespace parity",
+      "a": "  สั่ง\u200B  iPhone   16   ท\u0E48\u0E35  Apple\u00A0Store  ",
+      "b": "สั่ง iphone 16 ที่ apple store"
+    }
+  ]
+}

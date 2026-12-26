@@ -1,0 +1,64 @@
+{
+  "name": "@chanminko/sea-text-kit",
+  "version": "0.1.0",
+  "description": "Zero-dependency, ESM-first TypeScript library for normalizing and segmenting real-world Myanmar and Thai text.",
+  "license": "MIT",
+  "author": "Chan Min Ko",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chanminko1234/sea-text-kit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/chanminko1234/sea-text-kit/issues"
+  },
+  "homepage": "https://github.com/chanminko1234/sea-text-kit#readme",
+  "keywords": [
+    "myanmar",
+    "burmese",
+    "zawgyi",
+    "unicode",
+    "thai",
+    "southeast-asia",
+    "text-normalization",
+    "segmentation",
+    "nlp",
+    "search",
+    "buddhist-era",
+    "typescript",
+    "esm"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "clean": "node -e \"import('node:fs').then(fs => { fs.rmSync('dist', { recursive: true, force: true }); fs.rmSync('.test-dist', { recursive: true, force: true }); })\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "test:build": "tsc -p tsconfig.test.json",
+    "test": "npm run build && npm run test:build && node --test \".test-dist/test/**/*.test.js\"",
+    "prepublishOnly": "npm run clean && npm run typecheck && npm run test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.8.0"
+  }
+}

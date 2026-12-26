@@ -1,0 +1,66 @@
+{
+  "markReordering": [
+    {
+      "name": "Sara Am followed by tone mark",
+      "input": "น\u0E33\u0E49",
+      "expected": "น้ำ"
+    },
+    {
+      "name": "Decomposed Nikhahit + tone + Sara Aa",
+      "input": "น\u0E4D\u0E49\u0E32",
+      "expected": "น้ำ"
+    },
+    {
+      "name": "Decomposed tone + Nikhahit + Sara Aa",
+      "input": "น\u0E49\u0E4D\u0E32",
+      "expected": "น้ำ"
+    },
+    {
+      "name": "Plain decomposed Nikhahit + Sara Aa",
+      "input": "ก\u0E4D\u0E32ไร",
+      "expected": "กำไร"
+    },
+    {
+      "name": "Tone mark before upper vowel",
+      "input": "ท\u0E48\u0E35",
+      "expected": "ที่"
+    },
+    {
+      "name": "Double Sara E typo to Sara Ae",
+      "input": "\u0E40\u0E40มว",
+      "expected": "แมว"
+    },
+    {
+      "name": "Preserves English loanwords untouched",
+      "input": "สั่ง iPhone 16 Pro น\u0E33\u0E49หนักเบา ท\u0E48\u0E35 Apple Store",
+      "expected": "สั่ง iPhone 16 Pro น้ำหนักเบา ที่ Apple Store"
+    }
+  ],
+  "eraDates": [
+    {
+      "name": "Explicit Thai BE prefix",
+      "input": "พ.ศ. 2568",
+      "expected": "ค.ศ. 2025"
+    },
+    {
+      "name": "Thai digits with BE prefix",
+      "input": "พ.ศ. ๒๕๖๘",
+      "expected": "ค.ศ. ๒๐๒๕"
+    },
+    {
+      "name": "Thai month date with BE year",
+      "input": "วันที่ 15 ม.ค. 2568",
+      "expected": "วันที่ 15 ม.ค. 2025"
+    },
+    {
+      "name": "Numeric DD/MM/BE date with phone number and ISO date preserved",
+      "input": "นัดวันที่ 15/03/2568 โทร 081-2568-9999 (ISO: 2025-03-15, ID: INV-2568)",
+      "expected": "นัดวันที่ 15/03/2025 โทร 081-2568-9999 (ISO: 2025-03-15, ID: INV-2568)"
+    },
+    {
+      "name": "Preserves standalone 4-digit numbers and IDs",
+      "input": "Order #2568 total 2568 THB ref 02-2568-1234",
+      "expected": "Order #2568 total 2568 THB ref 02-2568-1234"
+    }
+  ]
+}
