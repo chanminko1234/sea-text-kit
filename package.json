@@ -54,7 +54,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "build": "tsc -p tsconfig.build.json",
     "test:build": "tsc -p tsconfig.test.json",
-    "test": "npm run build && npm run test:build && node --test .test-dist/test",
+    "test": "npm run build && npm run test:build && node -e \"import('node:fs').then(async fs => { const { spawnSync } = await import('node:child_process'); const files = fs.readdirSync('.test-dist/test').filter(f => f.endsWith('.test.js')).sort().map(f => '.test-dist/test/' + f); process.exit(spawnSync(process.execPath, ['--test', ...files], { stdio: 'inherit' }).status ?? 1); })\"",
     "prepublishOnly": "npm run clean && npm run typecheck && npm run test"
   },
   "devDependencies": {
