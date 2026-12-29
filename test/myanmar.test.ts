@@ -125,4 +125,11 @@ describe('Myanmar syllable segmentation', () => {
       ['မ', 'င်္ဂ', 'လာ', 'ပါ'],
     );
   });
+
+  it('keeps ၎င်း intact and handles empty or whitespace-only inputs', () => {
+    assert.deepEqual(segmentMyanmarSyllables('၎င်း'), ['၎င်း']);
+    assert.deepEqual(segmentMyanmarSyllables(''), []);
+    assert.deepEqual(segmentMyanmarSyllables('   '), []);
+    assert.equal(normalizeMyanmar('').text, '');
+  });
 });

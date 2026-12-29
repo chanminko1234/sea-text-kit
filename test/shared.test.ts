@@ -94,4 +94,10 @@ describe('Buddhist Era date utilities', () => {
       'C.E. 2025',
     );
   });
+
+  it('leaves Gregorian dates and empty strings untouched', () => {
+    assert.equal(normalizeEraDates('15/03/2026 and 01/01/1999'), '15/03/2026 and 01/01/1999');
+    assert.equal(normalizeEraDates(''), '');
+    assert.equal(convertDigits(''), '');
+  });
 });
