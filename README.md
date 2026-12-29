@@ -1,5 +1,9 @@
 # @chanminko/sea-text-kit
 
+[![CI](https://github.com/chanminko1234/sea-text-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/chanminko1234/sea-text-kit/actions/workflows/ci.yml)
+[![npm version](https://img.shields.io/npm/v/%40chanminko%2Fsea-text-kit.svg)](https://www.npmjs.com/package/@chanminko/sea-text-kit)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+
 Zero-dependency, ESM-first TypeScript library for normalizing and segmenting real-world **Myanmar** and **Thai** text.
 
 Built for search indexing, form input cleanup, copy-paste sanitization, and display normalization without dragging in heavy native bindings or proprietary business logic.

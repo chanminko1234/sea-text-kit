@@ -6,7 +6,7 @@
   "author": "Chan Min Ko",
   "repository": {
     "type": "git",
-    "url": "https://github.com/chanminko1234/sea-text-kit.git"
+    "url": "git+https://github.com/chanminko1234/sea-text-kit.git"
   },
   "bugs": {
     "url": "https://github.com/chanminko1234/sea-text-kit/issues"
