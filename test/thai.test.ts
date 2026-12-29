@@ -60,4 +60,11 @@ describe('Thai segmentation', () => {
     const clusters = segmentThai('น้ำใจ iPhone', { mode: 'cluster' });
     assert.deepEqual(clusters, ['น้ำ', 'ใจ', 'iPhone']);
   });
+
+  it('deduplicates repeated tone marks and handles empty inputs', () => {
+    assert.equal(normalizeThai('ก\u0E48\u0E48ๆ').text, 'ก่ๆ');
+    assert.equal(normalizeThai('').text, '');
+    assert.deepEqual(segmentThai(''), []);
+    assert.deepEqual(segmentThai('   '), []);
+  });
 });
